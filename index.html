@@ -140,7 +140,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">7</span>
+          <span class="site-state-item-count">8</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
@@ -168,6 +168,113 @@
     </div>
 
     <div class="main-inner index posts-expand">
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="http://example.com/2025/10/26/%E8%A7%86%E9%A2%91%E7%9A%84%E8%AF%BB%E5%8F%96%E4%B8%8E%E5%A4%84%E7%90%86/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/uploads/tx0.png">
+      <meta itemprop="name" content="willow">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="你好！我的朋友">
+      <meta itemprop="description" content="人生是不断地追逐，追逐今日诞生的梦想">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | 你好！我的朋友">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/2025/10/26/%E8%A7%86%E9%A2%91%E7%9A%84%E8%AF%BB%E5%8F%96%E4%B8%8E%E5%A4%84%E7%90%86/" class="post-title-link" itemprop="url">视频的读取与处理</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2025-10-26 18:28:19" itemprop="dateModified" datetime="2025-10-26T18:28:19+08:00">2025-10-26</time>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <h1 id="前言：cv2-VideoCapture类的初步了解"><a href="#前言：cv2-VideoCapture类的初步了解" class="headerlink" title="前言：cv2.VideoCapture类的初步了解"></a>前言：cv2.VideoCapture类的初步了解</h1><p>1.在 OpenCV 中，视频的读取与处理是常见的操作，主要通过cv2.VideoCapture类实现读取，结合 OpenCV 的图像处理函数进行处理<br>cv2.VideoCapture用于读取视频文件或摄像头流，支持本地视频（如 MP4、AVI 等）和摄像头（通过设备索引，通常 0 表示默认摄像头）。<br>2.接下来，我们将初步尝试读取并简单处理视频</p>
+<h1 id="视频读取"><a href="#视频读取" class="headerlink" title="视频读取"></a>视频读取</h1><p>首先，我们读取视频并打开，查看是否正常读取</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">vc=cv2.VideoCapture(<span class="string">&#x27;catvidio.mp4&#x27;</span>)</span><br><span class="line"><span class="keyword">if</span> vc.isOpened():oepn,frame=vc.read()</span><br><span class="line"><span class="keyword">else</span>:<span class="built_in">open</span>=<span class="literal">False</span></span><br><span class="line"><span class="keyword">while</span> <span class="built_in">open</span>:</span><br><span class="line">    ret,frame=vc.read()</span><br><span class="line">    <span class="keyword">if</span> frame <span class="keyword">is</span> <span class="literal">None</span>: <span class="keyword">break</span></span><br><span class="line">    <span class="keyword">if</span> ret==<span class="literal">True</span>:</span><br><span class="line">        gray=cv2.cvtColor(frame,cv2.COLOR_BGR2GRAY)<span class="comment">#灰度图像</span></span><br><span class="line">        cv2.imshow(<span class="string">&#x27;result&#x27;</span>,gray)</span><br><span class="line">        <span class="keyword">if</span> cv2.waitKey(<span class="number">10</span>)&amp;<span class="number">0xFF</span>==<span class="number">27</span>: <span class="keyword">break</span><span class="comment">#控制倍数</span></span><br><span class="line">vc.release()</span><br><span class="line">cv2.destroyAllWindows()</span><br></pre></td></tr></table></figure>
+<p>观察到视频正常打开：</p>
+<!--视频测试图 -->
+<p><img src="/uploads/vi_test1.png" alt="视频测试图"></p>
+<h1 id="视频的处理"><a href="#视频的处理" class="headerlink" title="视频的处理"></a>视频的处理</h1><p>1.前面提到视频的处理的本质是图像处理，我们先学习读取视频帧：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> cv2</span><br><span class="line"></span><br><span class="line"><span class="comment"># 打开视频文件</span></span><br><span class="line">cap = cv2.VideoCapture(<span class="string">&quot;catvidio.mp4&quot;</span>)  <span class="comment"># 替换为视频路径</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 检查视频是否成功打开</span></span><br><span class="line"><span class="keyword">if</span> <span class="keyword">not</span> cap.isOpened():</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;无法打开视频文件&quot;</span>)</span><br><span class="line">    exit()</span><br><span class="line"></span><br><span class="line"><span class="comment"># 循环读取视频帧</span></span><br><span class="line"><span class="keyword">while</span> cap.isOpened():</span><br><span class="line">    <span class="comment"># 读取一帧，ret为布尔值（是否成功），frame为帧数据</span></span><br><span class="line">    ret, frame = cap.read()</span><br><span class="line">    <span class="keyword">if</span> <span class="keyword">not</span> ret:</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">&quot;视频读取完毕或出错&quot;</span>)</span><br><span class="line">        <span class="keyword">break</span></span><br><span class="line"></span><br><span class="line">    <span class="comment"># 显示帧（可选）</span></span><br><span class="line">    cv2.imshow(<span class="string">&quot;Frame&quot;</span>, frame)</span><br><span class="line"></span><br><span class="line">    <span class="comment"># 按q退出</span></span><br><span class="line">    <span class="keyword">if</span> cv2.waitKey(<span class="number">25</span>) &amp; <span class="number">0xFF</span> == <span class="built_in">ord</span>(<span class="string">&#x27;q&#x27;</span>):</span><br><span class="line">        <span class="keyword">break</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 释放资源</span></span><br><span class="line">cap.release()</span><br><span class="line">cv2.destroyAllWindows()</span><br></pre></td></tr></table></figure>
+<p>2.在本次项目中，我们可能需要截取部分图像数据，例如分别截取不同垃圾的图像用以识别，现在，我们先了解一下简单的截取部分图像数据</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">cv_show</span>(<span class="params">name,img</span>):<span class="comment">#定义图像显示函数，方便随时调用</span></span><br><span class="line">    cv2.imshow(<span class="string">&#x27;cat&#x27;</span>,img)</span><br><span class="line">    cv2.waitKey(<span class="number">0</span>)</span><br><span class="line">    cv2.destroyAllWindows()</span><br><span class="line"><span class="comment">#截取部分图像数据</span></span><br><span class="line">img=cv2.imread(<span class="string">&#x27;cat.jpg&#x27;</span>)</span><br><span class="line">cat=img[<span class="number">0</span>:<span class="number">200</span>,<span class="number">0</span>:<span class="number">200</span>]</span><br><span class="line">cv_show(<span class="string">&#x27;cat&#x27;</span>,cat)</span><br></pre></td></tr></table></figure>
+<p>解释cat&#x3D;img[0:200,0:200]：图像在 OpenCV 中以NumPy 数组的形式存储，维度为 (高度, 宽度, 通道数)（例如：(480, 640, 3) 表示高 480 像素、宽 640 像素的彩色图像）<br>数组的索引规则是 [行范围, 列范围]，对应到图像上：<br>第一个维度（行范围 0:200）：表示截取图像的高度范围，从第 0 行（顶部）到第 199 行（不包含第 200 行），共 200 行像素。<br>第二个维度（列范围 0:200）：表示截取图像的宽度范围，从第 0 列（左侧）到第 199 列（不包含第 200 列），共 200 列像素。<br>通俗理解：<br>[0:200, 0:200] 相当于从图像的左上角顶点（0,0） 开始，截取一个宽 200 像素、高 200 像素的正方形区域，结果赋值给变量 cat。<br>注意：<br>索引是左闭右开的：0:200 包含 0，但不包含 200，因此实际截取的是 0~199 的范围，共 200 个像素。<br>如果图像的实际尺寸小于 200x200（例如高 150 像素），则会自动截取到图像边缘（即实际截取 0:150, 0:200，不会报错）。</p>
+<h1 id="数值计算"><a href="#数值计算" class="headerlink" title="数值计算"></a>数值计算</h1><h2 id="一、像素值的基本算术运算"><a href="#一、像素值的基本算术运算" class="headerlink" title="一、像素值的基本算术运算"></a>一、像素值的基本算术运算</h2><p>对图像的每个像素进行加减乘除等运算，常用于亮度调整、图像融合等。</p>
+<ol>
+<li>加法（cv2.add()）<br>功能：对两幅图像的对应像素值相加（超出 255 时自动截断为 255，避免溢出）。<br>注意：要求两幅图像尺寸和通道数相同。</li>
+</ol>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> cv2</span><br><span class="line"><span class="keyword">import</span> numpy <span class="keyword">as</span> np</span><br><span class="line"></span><br><span class="line">img1 = cv2.imread(<span class="string">&quot;image1.jpg&quot;</span>)</span><br><span class="line">img2 = cv2.imread(<span class="string">&quot;image2.jpg&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment">#图像加法（像素值相加，超过255则取255）</span></span><br><span class="line">result = cv2.add(img1, img2)  <span class="comment"># 等价于 np.clip(img1 + img2, 0, 255)</span></span><br><span class="line"></span><br><span class="line">cv2.imshow(<span class="string">&quot;Add Result&quot;</span>, result)</span><br><span class="line">cv2.waitKey(<span class="number">0</span>)</span><br><span class="line">cv2.destroyAllWindows()</span><br></pre></td></tr></table></figure>
+<ol start="2">
+<li>减法（cv2.subtract()）<br>功能：对两幅图像的对应像素值相减（结果为负时自动截断为 0）。</li>
+</ol>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">result = cv2.subtract(img1, img2)  <span class="comment"># 等价于 np.clip(img1 - img2, 0, 255)</span></span><br></pre></td></tr></table></figure>
+<ol start="3">
+<li>乘法 &#x2F; 除法（缩放亮度）<br>对像素值乘以 &#x2F; 除以一个常数，调整图像亮度：</li>
+</ol>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 亮度增强（像素值乘以1.5，超过255截断）</span></span><br><span class="line">bright_img = cv2.multiply(img1, np.array([<span class="number">1.5</span>]))  <span class="comment"># 等价于 np.clip(img1 * 1.5, 0, 255)</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 亮度减弱（像素值除以2）</span></span><br><span class="line">dark_img = cv2.divide(img1, np.array([<span class="number">2</span>]))</span><br></pre></td></tr></table></figure>
+<h2 id="二、图像加权融合（cv2-addWeighted-）"><a href="#二、图像加权融合（cv2-addWeighted-）" class="headerlink" title="二、图像加权融合（cv2.addWeighted()）"></a>二、图像加权融合（cv2.addWeighted()）</h2><p>按比例混合两幅图像，公式：result &#x3D; α<em>img1 + β</em>img2 + γ（α+β 可不为 1，γ 为偏置）。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 加权融合：img1占0.7权重，img2占0.3权重，偏置为0</span></span><br><span class="line">alpha = <span class="number">0.7</span></span><br><span class="line">beta = <span class="number">0.3</span></span><br><span class="line">gamma = <span class="number">0</span></span><br><span class="line">result = cv2.addWeighted(img1, alpha, img2, beta, gamma)</span><br><span class="line"></span><br><span class="line">cv2.imshow(<span class="string">&quot;Blended&quot;</span>, result)</span><br></pre></td></tr></table></figure>
+<h2 id="三、逻辑运算（针对二值图像或掩码）"><a href="#三、逻辑运算（针对二值图像或掩码）" class="headerlink" title="三、逻辑运算（针对二值图像或掩码）"></a>三、逻辑运算（针对二值图像或掩码）</h2><p>包括与（AND）、或（OR）、非（NOT）、异或（XOR），常用于图像掩码操作。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 假设img1和img2是二值图像（0或255）</span></span><br><span class="line">and_result = cv2.bitwise_and(img1, img2)  <span class="comment"># 与运算（两像素均为255时结果为255）</span></span><br><span class="line">or_result = cv2.bitwise_or(img1, img2)    <span class="comment"># 或运算（任一像素为255时结果为255）</span></span><br><span class="line">not_result = cv2.bitwise_not(img1)        <span class="comment"># 非运算（像素值反转：255→0，0→255）</span></span><br><span class="line">xor_result = cv2.bitwise_xor(img1, img2)  <span class="comment"># 异或运算（像素值不同时结果为255）</span></span><br></pre></td></tr></table></figure>
+<h2 id="四、像素值的统计计算"><a href="#四、像素值的统计计算" class="headerlink" title="四、像素值的统计计算"></a>四、像素值的统计计算</h2><p>对图像的像素值进行均值、方差、最值等统计分析。</p>
+<ol>
+<li>全局统计（整个图像）</li>
+</ol>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">img = cv2.imread(<span class="string">&quot;image.jpg&quot;</span>, cv2.IMREAD_GRAYSCALE)  <span class="comment"># 灰度图（单通道）</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 像素值的均值和标准差</span></span><br><span class="line">mean, stddev = cv2.meanStdDev(img)</span><br><span class="line"><span class="built_in">print</span>(<span class="string">f&quot;均值: <span class="subst">&#123;mean[<span class="number">0</span>][<span class="number">0</span>]&#125;</span>, 标准差: <span class="subst">&#123;stddev[<span class="number">0</span>][<span class="number">0</span>]&#125;</span>&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 像素值的最大值和最小值</span></span><br><span class="line">min_val, max_val, min_loc, max_loc = cv2.minMaxLoc(img)</span><br><span class="line"><span class="built_in">print</span>(<span class="string">f&quot;最小值: <span class="subst">&#123;min_val&#125;</span>, 最大值: <span class="subst">&#123;max_val&#125;</span>&quot;</span>)</span><br><span class="line"><span class="built_in">print</span>(<span class="string">f&quot;最大值位置: <span class="subst">&#123;max_loc&#125;</span>&quot;</span>)  <span class="comment"># (x, y)坐标</span></span><br></pre></td></tr></table></figure>
+<ol start="2">
+<li>局部统计（ROI 区域）<br>对图像的某个子区域（ROI）进行统计：</li>
+</ol>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">roi = img[<span class="number">100</span>:<span class="number">200</span>, <span class="number">100</span>:<span class="number">200</span>]  <span class="comment"># 截取100x100的区域</span></span><br><span class="line">roi_mean, roi_std = cv2.meanStdDev(roi)</span><br></pre></td></tr></table></figure>
+<h2 id="五、矩阵运算（基于-NumPy）"><a href="#五、矩阵运算（基于-NumPy）" class="headerlink" title="五、矩阵运算（基于 NumPy）"></a>五、矩阵运算（基于 NumPy）</h2><p>由于图像是 NumPy 数组，可直接使用 NumPy 的矩阵运算功能（如矩阵乘法、转置等）。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> numpy <span class="keyword">as</span> np</span><br><span class="line"></span><br><span class="line"><span class="comment"># 图像转置（交换宽和高）</span></span><br><span class="line">transposed_img = img.T  <span class="comment"># 等价于 cv2.transpose(img)</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 矩阵乘法（需满足维度匹配）</span></span><br><span class="line">mat1 = np.array([[<span class="number">1</span>, <span class="number">2</span>], [<span class="number">3</span>, <span class="number">4</span>]], dtype=np.float32)</span><br><span class="line">mat2 = np.array([[<span class="number">5</span>, <span class="number">6</span>], [<span class="number">7</span>, <span class="number">8</span>]], dtype=np.float32)</span><br><span class="line">product = np.dot(mat1, mat2)  <span class="comment"># 矩阵乘法</span></span><br></pre></td></tr></table></figure>
+<h1 id="后续学习"><a href="#后续学习" class="headerlink" title="后续学习"></a>后续学习</h1><p>了解了图像的基本操作以后（当然，还有一些操作没讲完，将会在后续需要使用时做进一步拓展），让我们来学习形态学操作（Morphological Operations）和梯度计算，以达到识别物体形状的效果。</p>
+
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
 
     
 
