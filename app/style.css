@@ -46,12 +46,6 @@ input[type="checkbox"] { width: 20px; height: 20px; flex-shrink: 0; accent-color
 input:checked + span { text-decoration: line-through; color: #62776c; }
 .remove { background: transparent; color: #526c60; font-size: 22px; padding: 4px 14px; }
 .remove:hover { background: #fbeeea; color: #923b2a; }
-.ref-demo {
-  margin-top: 28px;
-  border-top: 1px solid #e2ebe5;
-}
-.ref-demo ul { display: flex; flex-wrap: wrap; gap: 16px; }
-.ref-demo li { border: 0; }
 @media (max-width: 600px) {
   main { margin: 24px 12px; }
 }
