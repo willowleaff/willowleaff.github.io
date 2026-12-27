@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>我的清单 · willow</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./vue.global.prod.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <main id="app">
+    <a href="/">← 返回博客</a>
+    <h1>我的清单</h1>
+    <p aria-live="polite">已完成 {{ completed }} / {{ tasks.length }} 项</p>
+    <progress :value="completed" :max="tasks.length || 1" aria-label="完成进度"></progress>
+    <form @submit.prevent="addTask">
+      <input v-model="draft" aria-label="新任务" placeholder="想做点什么？" maxlength="100">
+      <button :disabled="!draft.trim()">添加</button>
+    </form>
+    <ul>
+      <li v-for="task in tasks" :key="task.id">
+        <label>
+          <input type="checkbox" v-model="task.done">
+          <span>{{ task.text }}</span>
+        </label>
+        <button class="remove" :aria-label="'删除 ' + task.text" @click="removeTask(task.id)">×</button>
+      </li>
+    </ul>
+    <p v-if="!tasks.length">清单是空的，添加第一项吧。</p>
+    <small>{{ saved ? '清单仅保存在当前浏览器' : '浏览器无法保存清单，刷新后改动会丢失' }}</small>
+  </main>
+</body>
+</html>
