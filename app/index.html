@@ -6,6 +6,7 @@
   <title>我的清单 · willow</title>
   <link rel="stylesheet" href="./style.css">
   <script defer src="./vue.global.prod.js"></script>
+  <script defer src="./ref-demo.js"></script>
   <script defer src="./app.js"></script>
 </head>
 <body>
@@ -29,6 +30,10 @@
     </ul>
     <p v-if="!tasks.length">清单是空的，添加第一项吧。</p>
     <small>{{ saved ? '清单仅保存在当前浏览器' : '浏览器无法保存清单，刷新后改动会丢失' }}</small>
+    <section class="ref-demo">
+      <h2>Vue 组件示例</h2>
+      <ref-demo></ref-demo>
+    </section>
   </main>
 </body>
 </html>

@@ -2,6 +2,7 @@ const { createApp, ref, computed, watch } = Vue;
 const storageKey = 'willow.app.tasks.v1';
 
 createApp({
+  components: { RefDemo },
   setup() {
     const draft = ref('');
     const saved = ref(true);
