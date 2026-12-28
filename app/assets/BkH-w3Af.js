@@ -1,0 +1,1 @@
+import{_ as e}from"./--kZNSZ-.js";import{e as t,u as n,x as _,o as r}from"./BS14mMCE.js";const u=t({__name:"products",setup(c){return n({title:"产品列表"}),(s,a)=>{const o=e;return r(),_(o)}}});export{u as default};
